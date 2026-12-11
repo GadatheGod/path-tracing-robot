@@ -40,7 +40,9 @@ Fully parametric — every printed feature is driven by named parameters (`L`, `
 | battery_caps ×2 | 5,422 | analytic exact |
 | sensor_bracket | 20,573 | analytic exact |
 
-Purchased modules are modelled as **dimensionally-accurate reference bodies** (Nano 43.2×18, TB6612 24×21, TT motor 70×22×18 + Ø5.4 D-shaft + Ø65×27 wheel, castor 49×32×21 ball Ø15.9, IR array 100×20 @ 15 mm pitch, holder 93×43×23, LM2596 43×21) — so the assembly check is real: **`inspect.interference`: 15 bodies, 0 clashes**, every contact a designed clearance (0.5–1 mm) or a butt joint.
+Purchased modules are modelled as **dimensionally-accurate reference bodies** (Nano 43.2×18, TB6612 24×21, TT motor 70×22×18 + Ø5.4 D-shaft + Ø65×27 wheel with knurled tread, castor 49×32×21 ball Ø15.9, IR array 100×20 @ 15 mm pitch, holder 93×43×23, LM2596 43×21) — so the assembly check is real: every printed-part-vs-part contact is a designed clearance (0.5–1 mm) or a butt joint; the only remaining "intersections" are intentional: screws threading into self-tap pilots, wire ends landing on their pads, zip-tie bands around the motors.
+
+The model is self-documenting: printed parts are **engraved** with their names (PATH-TRACER v1, DECK, MOTOR, CAP, SENSOR), modules are colour-coded (blue Nano, red TB6612, blue buck, green IR array, grey steel motors/castor), and **every fastener is modelled** — M3×25 deck standoffs, M3×8 PCB screws on standoffs, M3×10 ear/cap/flange screws, M1.6×6 Nano screws, M3 castor screws + nuts, and the zip-tie bands — plus **every wire is a swept 3D run** (power red, 5 V orange, signal blue, motor purple, GND black) routed through the deck slot and checked for clashes.
 
 ![Front view — wheel, castor, sensor boom](docs/robot_front.png)
 
