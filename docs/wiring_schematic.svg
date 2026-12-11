@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1350" height="900" viewBox="0 0 1350 900" font-family="DejaVu Sans, Arial, sans-serif">
+  <style>
+    .box { fill:#ffffff; stroke:#37474f; stroke-width:2; }
+    .lbl { font-size:15px; font-weight:bold; fill:#263238; }
+    .pin { font-size:11px; fill:#455a64; }
+    .sub { font-size:11px; fill:#607d8b; }
+    .v74 { stroke:#e53935; stroke-width:3; fill:none; }
+    .v5  { stroke:#fb8c00; stroke-width:3; fill:none; }
+    .gnd { stroke:#212121; stroke-width:3; fill:none; }
+    .sig { stroke:#1e88e5; stroke-width:2.5; fill:none; }
+    .mot { stroke:#8e24aa; stroke-width:3; fill:none; }
+    .dot { fill:#263238; }
+    .wirelbl { font-size:11px; font-weight:bold; }
+    .title { font-size:22px; font-weight:bold; fill:#263238; }
+    .note { font-size:12px; fill:#546e7a; }
+  </style>
+  <rect width="1350" height="900" fill="#eceff1"/>
+  <text x="40" y="38" class="title">Path-Tracing Robot — Wiring Schematic (Arduino Nano + TB6612FNG + 5-ch TCRT5000)</text>
+
+  <!-- ===== BATTERY 2S ===== -->
+  <rect x="40" y="80" width="150" height="90" class="box"/>
+  <text x="115" y="112" text-anchor="middle" class="lbl">2S 18650 pack</text>
+  <text x="115" y="132" text-anchor="middle" class="sub">7.4 V</text>
+  <circle cx="190" cy="105" r="4" fill="#e53935"/><text x="176" y="100" class="pin">+</text>
+  <circle cx="190" cy="150" r="4" fill="#212121"/><text x="176" y="160" class="pin">−</text>
+
+  <!-- ===== SWITCH ===== -->
+  <rect x="250" y="80" width="110" height="90" class="box"/>
+  <text x="305" y="118" text-anchor="middle" class="lbl">Rocker</text>
+  <text x="305" y="136" text-anchor="middle" class="sub">SPST switch</text>
+  <circle cx="250" cy="110" r="4" fill="#e53935"/>
+  <circle cx="360" cy="110" r="4" fill="#e53935"/>
+
+  <!-- battery -> switch -> junction -->
+  <polyline points="190,105 250,105" class="v74" transform="translate(0,5)"/>
+  <polyline points="360,110 400,110" class="v74"/>
+  <circle cx="400" cy="110" r="5" class="dot"/>
+  <text x="205" y="98" class="wirelbl" fill="#e53935">7.4V</text>
+
+  <!-- junction -> TB6612 VM -->
+  <polyline points="400,110 400,90 430,90" class="v74"/>
+  <!-- junction -> buck IN+ -->
+  <polyline points="400,110 400,470 430,470" class="v74"/>
+
+  <!-- ===== TB6612FNG ===== -->
+  <rect x="430" y="60" width="260" height="320" class="box"/>
+  <text x="560" y="90" text-anchor="middle" class="lbl">TB6612FNG</text>
+  <text x="560" y="110" text-anchor="middle" class="sub">dual motor driver</text>
+  <text x="438" y="94" class="pin">VM</text>
+  <text x="438" y="214" class="pin">STBY</text>
+  <text x="462" y="76" class="pin">VCC</text>
+  <text x="502" y="76" class="pin">GND</text>
+  <circle cx="430" cy="90" r="4" fill="#e53935"/>
+  <circle cx="430" cy="210" r="4" fill="#1e88e5"/>
+  <circle cx="470" cy="60" r="4" fill="#fb8c00"/>
+  <circle cx="510" cy="60" r="4" fill="#212121"/>
+  <text x="444" y="372" class="pin">AIN1</text>
+  <text x="472" y="372" class="pin">AIN2</text>
+  <text x="498" y="372" class="pin">PWMA</text>
+  <text x="528" y="372" class="pin">BIN1</text>
+  <text x="556" y="372" class="pin">BIN2</text>
+  <text x="584" y="372" class="pin">PWMB</text>
+  <circle cx="450" cy="380" r="4" fill="#1e88e5"/>
+  <circle cx="478" cy="380" r="4" fill="#1e88e5"/>
+  <circle cx="506" cy="380" r="4" fill="#1e88e5"/>
+  <circle cx="534" cy="380" r="4" fill="#1e88e5"/>
+  <circle cx="562" cy="380" r="4" fill="#1e88e5"/>
+  <circle cx="590" cy="380" r="4" fill="#1e88e5"/>
+  <text x="660" y="244" class="pin">OUTA+</text>
+  <text x="660" y="272" class="pin">OUTA−</text>
+  <text x="660" y="300" class="pin">OUTB+</text>
+  <text x="660" y="328" class="pin">OUTB−</text>
+  <circle cx="690" cy="240" r="4" fill="#8e24aa"/>
+  <circle cx="690" cy="268" r="4" fill="#8e24aa"/>
+  <circle cx="690" cy="296" r="4" fill="#8e24aa"/>
+  <circle cx="690" cy="324" r="4" fill="#8e24aa"/>
+
+  <!-- ===== ARDUINO NANO ===== -->
+  <rect x="780" y="60" width="220" height="360" class="box"/>
+  <text x="890" y="92" text-anchor="middle" class="lbl">Arduino Nano</text>
+  <text x="890" y="112" text-anchor="middle" class="sub">CH340, 5 V rail</text>
+  <text x="756" y="94" class="pin">D4</text>
+  <text x="756" y="124" class="pin">D7</text>
+  <text x="756" y="154" class="pin">D5</text>
+  <text x="756" y="184" class="pin">D8</text>
+  <text x="752" y="214" class="pin">D12</text>
+  <text x="756" y="244" class="pin">D6</text>
+  <text x="756" y="274" class="pin">D13</text>
+  <circle cx="780" cy="90" r="4" fill="#1e88e5"/>
+  <circle cx="780" cy="120" r="4" fill="#1e88e5"/>
+  <circle cx="780" cy="150" r="4" fill="#1e88e5"/>
+  <circle cx="780" cy="180" r="4" fill="#1e88e5"/>
+  <circle cx="780" cy="210" r="4" fill="#1e88e5"/>
+  <circle cx="780" cy="240" r="4" fill="#1e88e5"/>
+  <circle cx="780" cy="270" r="4" fill="#1e88e5"/>
+  <text x="984" y="94" class="pin">5V</text>
+  <text x="984" y="124" class="pin">GND</text>
+  <circle cx="1000" cy="90" r="4" fill="#fb8c00"/>
+  <circle cx="1000" cy="120" r="4" fill="#212121"/>
+  <text x="792" y="414" class="pin">A0</text>
+  <text x="822" y="414" class="pin">A1</text>
+  <text x="852" y="414" class="pin">A2</text>
+  <text x="882" y="414" class="pin">A3</text>
+  <text x="912" y="414" class="pin">A4</text>
+  <circle cx="800" cy="420" r="4" fill="#1e88e5"/>
+  <circle cx="830" cy="420" r="4" fill="#1e88e5"/>
+  <circle cx="860" cy="420" r="4" fill="#1e88e5"/>
+  <circle cx="890" cy="420" r="4" fill="#1e88e5"/>
+  <circle cx="920" cy="420" r="4" fill="#1e88e5"/>
+
+  <!-- ===== BUCK CONVERTER ===== -->
+  <rect x="430" y="440" width="190" height="100" class="box"/>
+  <text x="525" y="472" text-anchor="middle" class="lbl">Buck converter</text>
+  <text x="525" y="492" text-anchor="middle" class="sub">set OUT = 5.0 V first!</text>
+  <text x="438" y="474" class="pin">IN+</text>
+  <text x="438" y="514" class="pin">IN−</text>
+  <text x="590" y="474" class="pin">OUT+</text>
+  <text x="590" y="514" class="pin">OUT−</text>
+  <circle cx="430" cy="470" r="4" fill="#e53935"/>
+  <circle cx="430" cy="510" r="4" fill="#212121"/>
+  <circle cx="620" cy="470" r="4" fill="#fb8c00"/>
+  <circle cx="620" cy="510" r="4" fill="#212121"/>
+
+  <!-- 5V rail: buck OUT+ -> up -> Nano 5V ; tap to TB6612 VCC ; branch to IR -->
+  <polyline points="620,470 680,470 680,40 1000,40 1000,90" class="v5"/>
+  <circle cx="680" cy="470" r="5" class="dot"/>
+  <polyline points="680,470 680,500 760,500" class="v5"/>
+  <polyline points="470,60 470,40 680,40" class="v5"/>
+  <circle cx="470" cy="40" r="5" class="dot"/>
+  <text x="700" y="34" class="wirelbl" fill="#fb8c00">5 V</text>
+
+  <!-- ===== IR ARRAY 5ch ===== -->
+  <rect x="760" y="470" width="240" height="130" class="box"/>
+  <text x="880" y="500" text-anchor="middle" class="lbl">IR array 5-ch</text>
+  <text x="880" y="520" text-anchor="middle" class="sub">TCRT5000, analog out</text>
+  <text x="768" y="504" class="pin">VCC</text>
+  <text x="768" y="534" class="pin">GND</text>
+  <circle cx="760" cy="500" r="4" fill="#fb8c00"/>
+  <circle cx="760" cy="530" r="4" fill="#212121"/>
+  <text x="962" y="494" class="pin">A1 (L)</text>
+  <text x="962" y="514" class="pin">A2</text>
+  <text x="962" y="534" class="pin">A3</text>
+  <text x="962" y="554" class="pin">A4</text>
+  <text x="962" y="574" class="pin">A5 (R)</text>
+  <circle cx="1000" cy="490" r="4" fill="#1e88e5"/>
+  <circle cx="1000" cy="510" r="4" fill="#1e88e5"/>
+  <circle cx="1000" cy="530" r="4" fill="#1e88e5"/>
+  <circle cx="1000" cy="550" r="4" fill="#1e88e5"/>
+  <circle cx="1000" cy="570" r="4" fill="#1e88e5"/>
+
+  <!-- IR -> Nano A0..A4 -->
+  <polyline points="1000,490 1036,490 1036,436 800,436 800,420" class="sig"/>
+  <polyline points="1000,510 1044,510 1044,444 830,444 830,420" class="sig"/>
+  <polyline points="1000,530 1052,530 1052,452 860,452 860,420" class="sig"/>
+  <polyline points="1000,550 1060,550 1060,460 890,460 890,420" class="sig"/>
+  <polyline points="1000,570 1068,570 1068,468 920,468 920,420" class="sig"/>
+
+  <!-- ===== MOTORS ===== -->
+  <rect x="150" y="600" width="130" height="70" class="box"/>
+  <text x="215" y="630" text-anchor="middle" class="lbl">TT motor M1</text>
+  <text x="215" y="650" text-anchor="middle" class="sub">left</text>
+  <circle cx="280" cy="625" r="4" fill="#8e24aa"/>
+  <circle cx="280" cy="650" r="4" fill="#8e24aa"/>
+  <rect x="150" y="700" width="130" height="70" class="box"/>
+  <text x="215" y="730" text-anchor="middle" class="lbl">TT motor M2</text>
+  <text x="215" y="750" text-anchor="middle" class="sub">right</text>
+  <circle cx="280" cy="725" r="4" fill="#8e24aa"/>
+  <circle cx="280" cy="750" r="4" fill="#8e24aa"/>
+
+  <!-- OUTA -> M1, OUTB -> M2 -->
+  <polyline points="690,240 730,240 730,625 280,625" class="mot"/>
+  <polyline points="690,268 742,268 742,650 280,650" class="mot"/>
+  <polyline points="690,296 754,296 754,725 280,725" class="mot"/>
+  <polyline points="690,324 766,324 766,750 280,750" class="mot"/>
+  <text x="500" y="618" class="wirelbl" fill="#8e24aa">motor wires (polarity free, swap to reverse)</text>
+
+  <!-- ===== GND BUS ===== -->
+  <polyline points="150,830 1150,830" class="gnd"/>
+  <polyline points="190,150 190,830" class="gnd"/>
+  <polyline points="395,35 395,830" class="gnd"/>
+  <polyline points="510,60 510,35 395,35" class="gnd"/>
+  <polyline points="415,510 415,830" class="gnd"/>
+  <polyline points="430,510 415,510" class="gnd"/>
+  <polyline points="655,510 655,830" class="gnd"/>
+  <polyline points="620,510 655,510" class="gnd"/>
+  <polyline points="745,530 745,830" class="gnd"/>
+  <polyline points="760,530 745,530" class="gnd"/>
+  <polyline points="1030,120 1030,830" class="gnd"/>
+  <polyline points="1000,120 1030,120" class="gnd"/>
+  <text x="620" y="852" text-anchor="middle" class="wirelbl" fill="#212121">GND — all grounds common</text>
+  <!-- ground symbols -->
+  <g stroke="#212121" stroke-width="2.5">
+    <line x1="180" y1="838" x2="200" y2="838"/><line x1="184" y1="844" x2="196" y2="844"/><line x1="188" y1="850" x2="192" y2="850"/>
+  </g>
+
+  <!-- ===== SIGNALS Nano -> TB6612 ===== -->
+  <polyline points="780,90 756,90 756,336 450,336 450,380" class="sig"/>
+  <polyline points="780,120 748,120 748,344 478,344 478,380" class="sig"/>
+  <polyline points="780,150 740,150 740,352 506,352 506,380" class="sig"/>
+  <polyline points="780,180 732,180 732,360 534,360 534,380" class="sig"/>
+  <polyline points="780,210 724,210 724,368 562,368 562,380" class="sig"/>
+  <polyline points="780,240 716,240 716,376 590,376 590,380" class="sig"/>
+  <polyline points="780,270 410,270 410,210 430,210" class="sig"/>
+  <text x="596" y="330" class="wirelbl" fill="#1e88e5">D4·D7·D5 → AIN1·AIN2·PWMA   |   D8·D12·D6 → BIN1·BIN2·PWMB   |   D13 → STBY</text>
+
+  <!-- ===== LEGEND / NOTES ===== -->
+  <g font-size="13">
+    <line x1="1060" y1="640" x2="1100" y2="640" class="v74"/><text x="1108" y="644" fill="#e53935">7.4 V battery</text>
+    <line x1="1060" y1="664" x2="1100" y2="664" class="v5"/><text x="1108" y="668" fill="#fb8c00">5 V regulated</text>
+    <line x1="1060" y1="688" x2="1100" y2="688" class="gnd"/><text x="1108" y="692" fill="#212121">GND</text>
+    <line x1="1060" y1="712" x2="1100" y2="712" class="sig"/><text x="1108" y="716" fill="#1e88e5">logic signal</text>
+    <line x1="1060" y1="736" x2="1100" y2="736" class="mot"/><text x="1108" y="740" fill="#8e24aa">motor</text>
+  </g>
+  <text x="1050" y="775" class="note">• Set buck to 5.0 V BEFORE wiring.</text>
+  <text x="1050" y="793" class="note">• Never power motors from Nano 5 V pin.</text>
+  <text x="1050" y="811" class="note">• STBY tied HIGH via D13 (or to 5 V).</text>
+  <text x="1050" y="829" class="note">• Common ground everywhere.</text>
+</svg>
