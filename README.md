@@ -54,12 +54,16 @@ The model is self-documenting: printed parts are **engraved** with their names (
 - **Sensor boom hangs off the deck front**: array faces 12 mm off the floor (spec window 10–15 mm), sensors pass through a slot in the shelf.
 - **Nano takes M1.6 screws**, not M3 — hole pattern 40.64 × 15.24 mm (measure your CH340 clone; they shift <1 mm).
 
+## AI-made
+
+**This entire project was made by AI.** The CAD design, every parameter, the wiring schematic, the BOM and cost research, the assembly guide, the firmware and this README were all produced by AI agents (OpenCode workflow) with no hand-modelling: a research subagent gathered live prices, stock and module dimensions from vendor sites, and the main agent modelled, verified and documented everything in SolidCraft. No human drew a single line — the human only specified what to build.
+
 ## Credits
 
 - **SolidCraft** — parametric CAD + MCP tooling used to model, verify and export (Tangency Labs)
 - **Parts research** — live price/stock/dimension verification across Robu.in, KTRON, Humynex, Geekobot, ThinkRobotics, Amazon.in (Dec 2026)
 - **TT motor / TCRT5000 / TB6612FNG** — standard hobby modules; dimensions from vendor datasheets and the Arduino Nano mechanical drawing
-- Built with an AI agent workflow (OpenCode); a research subagent supplied the industry spec, the main agent did CAD + docs
+- Built entirely with an AI agent workflow (OpenCode): research subagent for the industry spec, main agent for CAD, docs and firmware
 
 ## License
 
